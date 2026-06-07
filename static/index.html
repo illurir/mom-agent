@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meeting MOM Generator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Meeting MOM Generator</h1>
+    <p>Powered by Gemini 2.0 Flash · Pydantic AI · FastAPI</p>
+  </header>
+
+  <!-- Auth status -->
+  <div class="card" id="auth-card">
+    <h2>Gmail Connection</h2>
+    <div id="auth-status-msg" class="status-msg">Checking...</div>
+    <button class="btn-primary" id="btn-login" style="display:none">Connect Gmail</button>
+  </div>
+
+  <!-- Tier 1: Gmail -->
+  <div class="card" id="gmail-card" style="display:none">
+    <h2>Tier 1 — Fetch from Gmail</h2>
+    <label class="section-label">Lookback (days, max 7)</label>
+    <input type="number" id="days-input" value="1" min="1" max="7" style="width:80px" />
+    <button class="btn-primary" id="btn-fetch" style="margin-left:0.5rem">Fetch Transcripts</button>
+    <div id="fetch-status" class="status-msg"></div>
+    <ul class="meeting-list" id="meeting-list"></ul>
+  </div>
+
+  <!-- Tier 2: Google Doc URL -->
+  <div class="card fallback" id="tier2-card">
+    <h2>Tier 2 — Paste a Google Doc URL</h2>
+    <input type="text" id="gdoc-url-input" placeholder="https://docs.google.com/document/d/..." />
+    <br/>
+    <button class="btn-primary" id="btn-gdoc">Download Transcript</button>
+    <div id="gdoc-status" class="status-msg"></div>
+  </div>
+
+  <!-- Tier 3: Local file -->
+  <div class="card fallback" id="tier3-card">
+    <h2>Tier 3 — Upload a local transcript file</h2>
+    <input type="file" id="file-input" accept=".txt" />
+    <br/>
+    <button class="btn-primary" id="btn-upload">Use This File</button>
+    <div id="upload-status" class="status-msg"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

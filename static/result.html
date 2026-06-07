@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MOM Result</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Minutes of Meeting</h1>
+    <p id="mom-filename" class="status-msg"></p>
+  </header>
+
+  <!-- Todos highlighted at top -->
+  <div class="card" id="todos-card">
+    <h2>Action Items</h2>
+    <div id="todos-container"></div>
+  </div>
+
+  <!-- Full MOM -->
+  <div class="card">
+    <h2>Full MOM</h2>
+    <div style="margin-bottom:0.75rem">
+      <button class="btn-secondary" id="btn-download">Download .md</button>
+      <button class="btn-secondary" id="btn-home" style="margin-left:0.5rem">← New MOM</button>
+    </div>
+    <pre class="mom-content" id="mom-content"></pre>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

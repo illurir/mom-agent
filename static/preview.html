@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MOM Preview</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Preview</h1>
+    <p>Review the meeting structure before generating the MOM.</p>
+  </header>
+
+  <div id="financial-warning" class="financial-warning" style="display:none">
+    <strong>⚠ Financially sensitive content detected</strong>
+    <ul id="financial-findings" style="margin-top:0.5rem; padding-left:1.2rem;"></ul>
+    <div style="margin-top:0.75rem">
+      <button class="btn-danger" id="btn-redact">Redact before writing</button>
+      <button class="btn-secondary" id="btn-keep" style="margin-left:0.5rem">Keep as-is</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Acts</h2>
+    <div id="act-count" class="status-msg"></div>
+    <ol class="act-list" id="acts-list"></ol>
+  </div>
+
+  <div class="card">
+    <h2>Todos</h2>
+    <div id="todo-count" class="status-msg"></div>
+    <div id="todos-list"></div>
+  </div>
+
+  <div style="margin-top:1rem">
+    <button class="btn-primary" id="btn-confirm">Looks good — Generate MOM</button>
+    <button class="btn-secondary" id="btn-back" style="margin-left:0.5rem">← Back</button>
+  </div>
+  <div id="confirm-status" class="status-msg"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
